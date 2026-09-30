@@ -1,21 +1,22 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { DialogClose, DialogFooter } from "@/components/ui/dialog";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Spinner } from "@/components/ui/spinner";
+import { Textarea } from "@/components/ui/textarea";
 import { useCreateTemplate } from "@/hooks/template/useCreateTemplate";
 import { useEditTemplate } from "@/hooks/template/useEditTemplate";
 import { insertTemplateSchema, updateTemplateSchema } from "@/lib/validator";
-import {
-  Button,
-  FieldError,
-  Label,
-  Modal,
-  Spinner,
-  TextArea,
-  TextField,
-  toast,
-} from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Dispatch, SetStateAction, useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "sonner";
 import z from "zod";
 
 const initialValues: z.infer<typeof insertTemplateSchema> = {
@@ -53,7 +54,7 @@ export default function CreateEditTemplateForm(
     useCreateTemplate({
       mutationConfig: {
         onError: (error) => {
-          toast.danger(error.message);
+          toast.error(error.message);
         },
         onSuccess: () => {
           toast.success("Berhasil menambahkan template");
@@ -66,7 +67,7 @@ export default function CreateEditTemplateForm(
     useEditTemplate({
       mutationConfig: {
         onError: (error) => {
-          toast.danger(error.message);
+          toast.error(error.message);
         },
         onSuccess: () => {
           toast.success("Berhasil merubah template");
@@ -88,28 +89,31 @@ export default function CreateEditTemplateForm(
 
   return (
     <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
-      <Controller
-        name="content"
-        control={control}
-        render={({ field }) => (
-          <TextField isInvalid={!!errors.content} isRequired>
-            <Label>Template</Label>
-            <TextArea
-              {...field}
-              placeholder="Tulis template pesan..."
-              className="border border-border/80"
-              rows={10}
-            />
-            <FieldError>{errors.content?.message}</FieldError>
-          </TextField>
-        )}
-      />
-
-      <Modal.Footer>
-        <Button className="w-full" type="submit">
+      <FieldGroup>
+        <Controller
+          name="content"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="content">Template</FieldLabel>
+              <Textarea
+                {...field}
+                aria-invalid={fieldState.invalid}
+                name="content"
+                id="content"
+                placeholder="Tulis template pesan..."
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+      </FieldGroup>
+      <DialogFooter>
+        <DialogClose render={<Button variant="outline">Batal</Button>} />
+        <Button type="submit">
           {isWorking ? <Spinner color="current" /> : "Simpan"}
         </Button>
-      </Modal.Footer>
+      </DialogFooter>
     </form>
   );
 }

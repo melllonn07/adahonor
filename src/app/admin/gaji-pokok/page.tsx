@@ -1,4 +1,5 @@
 import EmployeeImport from "@/components/features/export-spreadsheet/EmployeeImoprt";
+import MessageTemplate from "@/components/MessageTemplate";
 
 function Page() {
   return (
@@ -9,7 +10,7 @@ function Page() {
       <div className="flex items-center justify-between">
         <div className="flex gap-2 sm:gap-4">
           <EmployeeImport />
-          {/* <MessageTemplate /> */}
+          <MessageTemplate />
         </div>
         <div className="flex gap-2 sm:gap-4 sm:justify-self-end">
           {/* <BatchNotificationButton /> */}
