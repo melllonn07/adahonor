@@ -23,13 +23,13 @@ const initialValues: z.infer<typeof insertTemplateSchema> = {
   content: "",
 };
 
-type CreateEditTemplateFormProps = {
+type CreateEditGajiPokokTemplateFormProps = {
   handleModal: Dispatch<SetStateAction<boolean>>;
   defaultContent?: z.infer<typeof updateTemplateSchema>;
 };
 
-export default function CreateEditTemplateForm(
-  props: CreateEditTemplateFormProps,
+export default function CreateEditGajiPokokTemplateForm(
+  props: CreateEditGajiPokokTemplateFormProps,
 ) {
   const isEditMode = !!props.defaultContent;
 

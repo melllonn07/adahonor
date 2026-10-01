@@ -1,7 +1,7 @@
-import { insertEmployeeSchema, insertTemplateSchema } from "@/lib/validator";
+import { insertGajiPokokSchema, insertTemplateSchema } from "@/lib/validator";
 import z from "zod";
 
-export type Employee = z.infer<typeof insertEmployeeSchema> & {
+export type GajiPokok = z.infer<typeof insertGajiPokokSchema> & {
   id: string;
 };
 

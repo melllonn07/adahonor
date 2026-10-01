@@ -1,7 +1,17 @@
 "use client";
 
-import { Button, Modal } from "@heroui/react";
 import { Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 const BatchNotificationButton = () => {
   const onSubmit = () => {
@@ -9,44 +19,32 @@ const BatchNotificationButton = () => {
   };
 
   return (
-    <Modal>
-      <Button
-        size="sm"
-        className="w-1/2 sm:w-fit bg-green-500 hover:bg-green-600"
-      >
-        <Send />
-        Kirim Batch Notifikasi
-      </Button>
-      <Modal.Backdrop>
-        <Modal.Container>
-          <Modal.Dialog className="sm:max-w-sm">
-            <Modal.CloseTrigger />
-            <Modal.Header>
-              <Modal.Icon className="bg-default text-foreground">
-                <Send color="#51cf66" />
-              </Modal.Icon>
-              <Modal.Heading>Kirim Notifikasi ke Semua Orang</Modal.Heading>
-            </Modal.Header>
-            <Modal.Body>
-              <p>
-                Kamu akan mengirimkan notifikasi ke semua orang yang ada di list
-                pegawai, hanya pegawai dengan status "active" yang akan menerima
-                notifikasi.
-              </p>
-            </Modal.Body>
-            <Modal.Footer>
-              <Button
-                onClick={onSubmit}
-                className="w-full bg-green-500 text-green-50"
-                slot="close"
-              >
-                Kirim
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Dialog>
+      <DialogTrigger
+        render={
+          <Button variant="outline">
+            <Send />
+            Kirim Batch Notifikasi
+          </Button>
+        }
+      />
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Kirim Notifikasi ke Semua Orang</DialogTitle>
+          <DialogDescription>
+            Kamu akan mengirimkan notifikasi ke semua orang yang ada pada list
+            tabel pegawai, pastikan data sudah diinput dengan benar.
+          </DialogDescription>
+        </DialogHeader>
+
+        <DialogFooter>
+          <DialogClose render={<Button variant="outline">Batal</Button>} />
+          <Button type="submit" onClick={() => onSubmit}>
+            Kirim
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

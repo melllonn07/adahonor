@@ -13,16 +13,17 @@ import {
 import { FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { useCreateEmployee } from "@/hooks/employee/useCreateEmployee";
-import { insertEmployeeSchema } from "@/lib/validator";
+import { useCreateGajiPokok } from "@/hooks/gaji-pokok/useCreateGajiPokok";
+import { insertGajiPokokSchema } from "@/lib/validator";
 import { Sheet } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
 import z from "zod";
 
-export default function EmployeeImport() {
-  const [data, setData] = useState<z.infer<typeof insertEmployeeSchema>[]>([]);
+export default function GajiPokokImport() {
+  const [data, setData] = useState<z.infer<typeof insertGajiPokokSchema>[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const handleFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -35,40 +36,38 @@ export default function EmployeeImport() {
     });
 
     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json<z.infer<typeof insertEmployeeSchema>>(
-      worksheet,
-      {
-        defval: "",
-      },
-    );
+    const rows = XLSX.utils.sheet_to_json<
+      z.infer<typeof insertGajiPokokSchema>
+    >(worksheet, {
+      defval: "",
+    });
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const payload = rows.map((employee: any) => ({
-      name: String(
-        employee.name || employee.Name || employee.nama || employee.Nama || "",
-      ),
-      position: String(
-        employee.position ||
-          employee.Position ||
-          employee.posisi ||
-          employee.Posisi ||
-          "",
-      ),
-      isActive: Boolean(
-        employee.isActive || employee.status || employee.Status || false,
-      ),
-      email: String(employee.email || employee.Email || ""),
-      whatsapp: String(
-        employee.whatsapp || employee.Whatsapp || employee.WhatsApp || "",
-      ),
+      nama: String(employee.nama || ""),
+      whatsapp: String(employee.whatsapp || ""),
+      kegiatan: String(employee.kegiatan || ""),
+      gaji_pokok: String(employee.gaji_pokok || "0"),
+      tunj_istri_suami: String(employee.tunj_isteri_suami || "0"),
+      tunj_anak: String(employee.tunj_anak || "0"),
+      tunj_umum: String(employee.tunj_umum || "0"),
+      tunj_jabatan: String(employee.tunj_jabatan || "0"),
+      tunj_beras: String(employee.tunj_beras || "0"),
+      tunj_khusus_pajak: String(employee.tunj_khusus_pajak || "0"),
+      pembulatan: String(employee.pembulatan || "0"),
+      iwp: String(employee.iwp || "0"),
+      bpjs: String(employee.bpjs || "0"),
+      pjk_penghasilan: String(employee.pjk_penghasilan || "0"),
+      gaji_bersih: String(employee.gaji_bersih || "0"),
+      gaji_kotor: String(employee.gaji_kotor || "0"),
     }));
 
     setData(payload);
   };
 
   // create
-  const { mutate: createEmployeeMutation, isPending: createEmployeeLoading } =
-    useCreateEmployee({
+  const { mutate: createGajiPokokMutation, isPending: createGajiPokokLoading } =
+    useCreateGajiPokok({
       mutationConfig: {
         onError: (error) => {
           toast.error(error.message);
@@ -80,11 +79,12 @@ export default function EmployeeImport() {
     });
 
   const handleSubmit = () => {
-    createEmployeeMutation(data);
+    createGajiPokokMutation(data);
+    setIsModalOpen(false);
   };
 
   return (
-    <Dialog>
+    <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
       <form>
         <DialogTrigger
           render={
@@ -112,10 +112,10 @@ export default function EmployeeImport() {
           <DialogFooter>
             <Button
               className="w-full"
-              disabled={createEmployeeLoading}
+              disabled={createGajiPokokLoading}
               onClick={handleSubmit}
             >
-              {createEmployeeLoading ? <Spinner /> : "Import"}
+              {createGajiPokokLoading ? <Spinner /> : "Import"}
             </Button>
           </DialogFooter>
         </DialogContent>

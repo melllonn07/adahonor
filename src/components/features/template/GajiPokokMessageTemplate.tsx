@@ -12,9 +12,9 @@ import {
 import { useTemplate } from "@/hooks/template/useTemplate";
 import { FileTypeCorner } from "lucide-react";
 import { useState } from "react";
-import CreateEditTemplateForm from "./features/export-spreadsheet/CreateEditTemplateForm";
+import CreateEditGajiPokokTemplateForm from "./GajiPokokTemplateForm";
 
-export default function MessageTemplate() {
+export default function GajiPokokMessageTemplate() {
   const [isOpen, setIsOpen] = useState(false);
 
   const { data: message_template, isLoading: fetchTemplateLoading } =
@@ -37,7 +37,7 @@ export default function MessageTemplate() {
             Template yang digunakan sebagai pesan di Whatsapp
           </DialogDescription>
         </DialogHeader>
-        <CreateEditTemplateForm
+        <CreateEditGajiPokokTemplateForm
           handleModal={setIsOpen}
           defaultContent={message_template}
         />
