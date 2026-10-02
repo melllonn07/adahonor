@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
@@ -26,54 +27,67 @@ export default function GajiPokokTable() {
   }
 
   return (
-    <Table className="rounded-t-lg overflow-hidden">
-      <TableCaption className="italic">
-        List Gaji Pokok & Tukin Pegawai BPS Muara Enim
-      </TableCaption>
-      <TableHeader className="bg-indigo-100">
-        <TableRow className="*:font-semibold">
-          <TableHead>No</TableHead>
-          <TableHead>Nama</TableHead>
-          <TableHead>WhatsApp</TableHead>
-          <TableHead>Kegiatan</TableHead>
-          <TableHead>Gaji Pokok</TableHead>
-          <TableHead>T. Istri/Suami</TableHead>
-          <TableHead>T. Anak</TableHead>
-          <TableHead>T. Umum</TableHead>
-          <TableHead>T. Jabatan</TableHead>
-          <TableHead>T. Beras</TableHead>
-          <TableHead>T. Khusus Pajak</TableHead>
-          <TableHead>Pembulatan</TableHead>
-          <TableHead>IWP</TableHead>
-          <TableHead>BPJS</TableHead>
-          <TableHead>P. Penghasilan</TableHead>
-          <TableHead>Gaji Bersih</TableHead>
-          <TableHead>Gaji Kotor</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody className="border-x border-b">
-        {gajiPokoks?.map((pokok: GajiPokok, index) => (
-          <TableRow key={pokok.id}>
-            <TableCell>{index + 1}</TableCell>
-            <TableCell>{pokok.nama}</TableCell>
-            <TableCell>{pokok.whatsapp}</TableCell>
-            <TableCell>{pokok.kegiatan}</TableCell>
-            <TableCell>{pokok.gaji_pokok}</TableCell>
-            <TableCell>{pokok.tunj_istri_suami}</TableCell>
-            <TableCell>{pokok.tunj_anak}</TableCell>
-            <TableCell>{pokok.tunj_umum}</TableCell>
-            <TableCell>{pokok.tunj_jabatan}</TableCell>
-            <TableCell>{pokok.tunj_beras}</TableCell>
-            <TableCell>{pokok.tunj_khusus_pajak}</TableCell>
-            <TableCell>{pokok.pembulatan}</TableCell>
-            <TableCell>{pokok.iwp}</TableCell>
-            <TableCell>{pokok.bpjs}</TableCell>
-            <TableCell>{pokok.pjk_penghasilan}</TableCell>
-            <TableCell>{pokok.gaji_bersih}</TableCell>
-            <TableCell>{pokok.gaji_kotor}</TableCell>
+    <ScrollArea className="w-[83vw] mx-auto rounded-md border whitespace-nowrap">
+      <Table className="rounded-t-lg overflow-hidden ">
+        <TableCaption className="mb-4">
+          <p className="italic">
+            List Gaji Pokok & Tukin Pegawai BPS Muara Enim
+          </p>
+          <p>
+            PENTING** Nama kolom table pada spreadsheet harus sama sama dengan
+            nama kolom berikut:
+          </p>
+          <p>
+            nama, whatsapp, kegiatan, gaji_pokok, tunj_istri_suami, tunj_anak,
+            tunj_umum, tunj_jabatan, tunj_beras, tunj_khusus_pajak, pembulatan,
+            iwp, bpjs, pjk_penghasilan, gaji_bersih, gaji_kotor{" "}
+          </p>
+        </TableCaption>
+        <TableHeader className="bg-indigo-100">
+          <TableRow className="*:font-semibold">
+            <TableHead className="px-6">No</TableHead>
+            <TableHead className="px-6">Nama</TableHead>
+            <TableHead className="px-6">WhatsApp</TableHead>
+            <TableHead className="px-6">Kegiatan</TableHead>
+            <TableHead className="px-6">Gaji Pokok</TableHead>
+            <TableHead className="px-6">Tunjangan Istri/Suami</TableHead>
+            <TableHead className="px-6">Tunjangan Anak</TableHead>
+            <TableHead className="px-6">Tunjangan Umum</TableHead>
+            <TableHead className="px-6">Tunjangan Jabatan</TableHead>
+            <TableHead className="px-6">Tunjangan Beras</TableHead>
+            <TableHead className="px-6">Tunjangan Khusus Pajak</TableHead>
+            <TableHead className="px-6">Pembulatan</TableHead>
+            <TableHead className="px-6">IWP</TableHead>
+            <TableHead className="px-6">BPJS</TableHead>
+            <TableHead className="px-6">Pajak Penghasilan</TableHead>
+            <TableHead className="px-6">Gaji Bersih</TableHead>
+            <TableHead className="px-6">Gaji Kotor</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody className="border-x border-b">
+          {gajiPokoks?.map((pokok: GajiPokok, index) => (
+            <TableRow key={pokok.id}>
+              <TableCell className="px-6">{index + 1}</TableCell>
+              <TableCell className="px-6">{pokok.nama}</TableCell>
+              <TableCell className="px-6">{pokok.whatsapp}</TableCell>
+              <TableCell className="px-6">{pokok.kegiatan}</TableCell>
+              <TableCell className="px-6">{pokok.gaji_pokok}</TableCell>
+              <TableCell className="px-6">{pokok.tunj_istri_suami}</TableCell>
+              <TableCell className="px-6">{pokok.tunj_anak}</TableCell>
+              <TableCell className="px-6">{pokok.tunj_umum}</TableCell>
+              <TableCell className="px-6">{pokok.tunj_jabatan}</TableCell>
+              <TableCell className="px-6">{pokok.tunj_beras}</TableCell>
+              <TableCell className="px-6">{pokok.tunj_khusus_pajak}</TableCell>
+              <TableCell className="px-6">{pokok.pembulatan}</TableCell>
+              <TableCell className="px-6">{pokok.iwp}</TableCell>
+              <TableCell className="px-6">{pokok.bpjs}</TableCell>
+              <TableCell className="px-6">{pokok.pjk_penghasilan}</TableCell>
+              <TableCell className="px-6">{pokok.gaji_bersih}</TableCell>
+              <TableCell className="px-6">{pokok.gaji_kotor}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </ScrollArea>
   );
 }

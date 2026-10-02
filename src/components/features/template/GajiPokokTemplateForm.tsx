@@ -74,6 +74,7 @@ export default function CreateEditGajiPokokTemplateForm(
   //edit
   const { mutate: editTemplateMutation, isPending: editTemplateLoading } =
     useEditTemplate({
+      slug: slug as string,
       mutationConfig: {
         onError: (error) => {
           toast.error(error.message);
