@@ -24,10 +24,11 @@ export const insertTemplateSchema = z.object({
     .string()
     .min(1, "Template pesan wajib diisi")
     .min(10, "Masukan template yang jelas"),
+  slug: z.string().min(1, "Slug wajib diisi"),
 });
 
 export const updateTemplateSchema = z.object({
-  id: z.string().min(1, "Id wajib diisi"),
+  slug: z.string().min(1, "Id wajib diisi"),
   content: z
     .string()
     .min(1, "Template pesan wajib diisi")

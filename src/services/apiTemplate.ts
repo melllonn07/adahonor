@@ -11,27 +11,44 @@ export async function createTemplate(
   const supabase = await createClient();
 
   const { data, error } = await supabase
-    .from("message_template")
+    .from("message_templates")
     .insert(content)
     .select();
 
   if (error) {
     console.error(error.message);
-    throw new Error("Terjadi kesalahan, Gagal memperbarui template");
+    throw new Error("Terjadi kesalahan, Gagal membuat template");
   }
 
   return data;
 }
 
-// ==============get template by id
-export async function getTemplate() {
+// ==============get templates
+export async function getTemplates() {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.from("message_templates").select("*");
+
+  if (error) {
+    throw new Error("Terjadi kesalahan, Gagal mendapatkan template");
+  }
+
+  return data;
+}
+
+// ==============get template by slug
+export async function getTemplateBySlug(slug: string) {
   const supabase = await createClient();
 
   const { data, error } = await supabase
-    .from("message_template")
+    .from("message_templates")
     .select("*")
-    .limit(1)
+    .eq("slug", slug)
     .single();
+
+  if (!data) {
+    return null;
+  }
 
   if (error) {
     throw new Error("Terjadi kesalahan, Gagal mendapatkan template");
@@ -48,9 +65,9 @@ export async function updateTemplate(
   const supabase = await createClient();
 
   const { data, error } = await supabase
-    .from("message_template")
+    .from("message_templates")
     .update(newTemplate)
-    .eq("id", newTemplate.id)
+    .eq("slug", newTemplate.slug)
     .select();
 
   if (error) {

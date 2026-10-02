@@ -9,16 +9,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useTemplate } from "@/hooks/template/useTemplate";
 import { FileTypeCorner } from "lucide-react";
 import { useState } from "react";
 import CreateEditGajiPokokTemplateForm from "./GajiPokokTemplateForm";
+import { useTemplate } from "@/hooks/template/useTemplate";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function GajiPokokMessageTemplate() {
   const [isOpen, setIsOpen] = useState(false);
 
   const { data: message_template, isLoading: fetchTemplateLoading } =
-    useTemplate();
+    useTemplate({
+      slug: "gaji-pokok",
+    });
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -37,10 +40,14 @@ export default function GajiPokokMessageTemplate() {
             Template yang digunakan sebagai pesan di Whatsapp
           </DialogDescription>
         </DialogHeader>
-        <CreateEditGajiPokokTemplateForm
-          handleModal={setIsOpen}
-          defaultContent={message_template}
-        />
+        {fetchTemplateLoading ? (
+          <Spinner className="mx-auto" />
+        ) : (
+          <CreateEditGajiPokokTemplateForm
+            handleModal={setIsOpen}
+            defaultContent={message_template}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

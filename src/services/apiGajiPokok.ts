@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { insertGajiPokokSchema } from "@/lib/validator";
+import { GajiPokok } from "@/types";
 import z from "zod";
 
 // ===============================CREATE GAJI POKOK
@@ -55,4 +56,68 @@ export async function getGajiPokoks() {
   }
 
   return gajiPokoks;
+}
+
+// ==============get gaji Pokok by id
+export async function getGajiPokokById(id: string) {
+  const supabase = await createClient();
+
+  let { data: gajiPokok, error } = await supabase
+    .from("gaji_tukin")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    throw new Error("Terjadi kesalahan, Gagal mendapatkan data pegawai");
+  }
+
+  return gajiPokok;
+}
+
+// ==============update employee by id
+export async function updateEmployeeById(newData: GajiPokok) {
+  const supabase = await createClient();
+
+  // get user old data
+  const { data: gajiPokok } = await supabase
+    .from("gaji_tukin")
+    .select("*")
+    .eq("id", newData.id)
+    .single();
+
+  if (gajiPokok.whatsapp !== newData.whatsapp) {
+    const { data: employees } = await supabase.from("gaji_tukin").select("*");
+    const isWhatsappExist = employees?.some(
+      (employee) => employee.whatsapp === newData.whatsapp,
+    );
+
+    if (isWhatsappExist)
+      throw new Error("Gagal merubah data, Email sudah digunakan");
+  }
+
+  const { data, error } = await supabase
+    .from("gaji_tukin")
+    .update(newData)
+    .eq("id", newData.id)
+    .select();
+
+  if (error) {
+    throw new Error("Terjadi kesalahan, Gagal mendapatkan data pegawai");
+  }
+
+  return data;
+}
+
+// ==============delete gajitukin by id
+export async function deleteGajitukin(id: string) {
+  const supabase = await createClient();
+
+  const { error } = await supabase.from("gaji_tukin").delete().eq("id", id);
+
+  if (error) {
+    throw new Error("Terjadi kesalahan, Gagal mendapatkan data pegawai");
+  }
+
+  return;
 }
