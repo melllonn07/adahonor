@@ -121,3 +121,35 @@ export async function deleteGajitukin(id: string) {
 
   return;
 }
+
+// ==============delete gajitukin by id
+export async function deleteAllGajitukin() {
+  const supabase = await createClient();
+
+  const { data: rows, error: fetchError } = await supabase
+    .from("gaji_tukin")
+    .select("id");
+
+  if (fetchError) {
+    console.error("Gagal mengambil data:", fetchError.message);
+    return;
+  }
+
+  if (rows && rows.length > 0) {
+    const { error } = await supabase
+      .from("gaji_tukin")
+      .delete()
+      .in(
+        "id",
+        rows.map((row) => row.id),
+      );
+
+    if (error) {
+      console.error("Gagal menghapus data:", error.message);
+    } else {
+      console.log("Semua data berhasil dihapus");
+    }
+  }
+
+  return;
+}

@@ -2,6 +2,7 @@ import BatchNotificationButton from "@/components/BatchNotificationButton";
 import GajiPokokTable from "@/components/features/gaji-pokok/GajiPokokTable";
 import GajiPokokImport from "@/components/features/export-spreadsheet/GajiPokokImport";
 import GajiPokokMessageTemplate from "@/components/features/template/GajiPokokMessageTemplate";
+import DeleteRecordGajiPokok from "@/components/features/gaji-pokok/DeleteRecordGajiPokok";
 
 function Page() {
   return (
@@ -13,6 +14,7 @@ function Page() {
         <GajiPokokImport />
         <GajiPokokMessageTemplate />
         <BatchNotificationButton />
+        <DeleteRecordGajiPokok />
         {/* <AddModal /> */}
       </div>
 

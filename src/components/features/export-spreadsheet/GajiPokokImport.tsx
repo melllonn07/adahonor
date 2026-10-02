@@ -88,8 +88,8 @@ export default function GajiPokokImport() {
       <form>
         <DialogTrigger
           render={
-            <Button variant="outline">
-              <Sheet className="stroke-blue-500" />
+            <Button variant="default">
+              <Sheet className="stroke-blue-50" />
               Import Excel
             </Button>
           }
