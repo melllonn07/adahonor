@@ -16,7 +16,7 @@ function Page() {
         <MakanKpaImport />
         <MakanKpaImportLink />
         <MessageTemplate templateVariables={templateMakanKpaVariables} />
-        <BatchNotificationButton templateName="makan-kpa" source="makan-kpa" />
+        <BatchNotificationButton templateName="makan-kpa" source="makan_kpa" />
         <DeleteRecordMakanKpa />
       </div>
 
