@@ -4,6 +4,7 @@ import { getGajiPokoks } from "@/services/apiGajiPokok";
 import { getTemplateBySlug } from "@/services/apiTemplate";
 import { replaceTemplate } from "@/lib/utils";
 import { getTransloks } from "@/services/apiTranslok";
+import { getMakanKpas } from "@/services/apiMakanKpa";
 
 export async function POST(req: Request) {
   try {
@@ -41,7 +42,7 @@ export async function POST(req: Request) {
         break;
 
       case "makan_kpa":
-        employees = await getTransloks(); //todo: diganti
+        employees = await getMakanKpas();
         break;
 
       default:
