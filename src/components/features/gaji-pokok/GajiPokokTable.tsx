@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Spinner } from "@/components/ui/spinner";
 import {
@@ -13,6 +14,25 @@ import {
 } from "@/components/ui/table";
 import { useGajiPokoks } from "@/hooks/gaji-pokok/useGajiPokoks";
 import { GajiPokok } from "@/types";
+
+const koloms = [
+  "nama",
+  "whatsapp",
+  "kegiatan",
+  "gaji_pokok",
+  "tunj_istri_suami",
+  "tunj_anak",
+  "tunj_umum",
+  "tunj_jabatan",
+  "tunj_beras",
+  "tunj_khusus_pajak",
+  "pembulatan",
+  "iwp",
+  "bpjs",
+  "pjk_penghasilan",
+  "gaji_bersih",
+  "gaji_kotor",
+];
 
 export default function GajiPokokTable() {
   const { data: gajiPokoks, isLoading: fetchGajiPokoksLoading } =
@@ -34,14 +54,17 @@ export default function GajiPokokTable() {
             List Gaji Pokok & Tukin Pegawai BPS Muara Enim
           </p>
           <p>
-            PENTING** Nama kolom table pada spreadsheet harus sama sama dengan
-            nama kolom berikut:
+            PENTING** Nama kolom table pada spreadsheet harus sama dengan nama
+            kolom berikut:
           </p>
-          <p>
-            nama, whatsapp, kegiatan, gaji_pokok, tunj_istri_suami, tunj_anak,
-            tunj_umum, tunj_jabatan, tunj_beras, tunj_khusus_pajak, pembulatan,
-            iwp, bpjs, pjk_penghasilan, gaji_bersih, gaji_kotor{" "}
-          </p>
+
+          <div className="w-full flex justify-center gap-1 mt-1">
+            {koloms.map((kolom) => (
+              <Badge variant="outline" key={kolom}>
+                {kolom}
+              </Badge>
+            ))}
+          </div>
         </TableCaption>
         <TableHeader className="bg-indigo-100">
           <TableRow className="*:font-semibold">

@@ -8,15 +8,14 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreateTemplate } from "@/hooks/template/useCreateTemplate";
 import { useEditTemplate } from "@/hooks/template/useEditTemplate";
+import { templateGajiPokokVariables } from "@/lib/utils";
 import { insertTemplateSchema, updateTemplateSchema } from "@/lib/validator";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { usePathname } from "next/navigation";
-import { Dispatch, SetStateAction, useEffect } from "react";
+import { Dispatch, SetStateAction, useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import z from "zod";
@@ -26,16 +25,15 @@ const initialValues: z.infer<typeof insertTemplateSchema> = {
   content: "",
 };
 
-type CreateEditGajiPokokTemplateFormProps = {
+type TemplateFormProps = {
   handleModal: Dispatch<SetStateAction<boolean>>;
   defaultContent?: z.infer<typeof updateTemplateSchema>;
+  slug: string;
+  templateVariables: Record<string, string>[];
 };
 
-export default function CreateEditGajiPokokTemplateForm(
-  props: CreateEditGajiPokokTemplateFormProps,
-) {
-  const pathname = usePathname();
-  const slug = pathname.split("/").at(2);
+export default function TemplateForm(props: TemplateFormProps) {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const isEditMode = !!props.defaultContent;
 
@@ -45,13 +43,15 @@ export default function CreateEditGajiPokokTemplateForm(
     control,
     reset,
     setValue,
+    register,
+    watch,
   } = useForm<z.infer<typeof insertTemplateSchema>>({
     resolver: zodResolver(insertTemplateSchema),
     defaultValues: initialValues,
   });
 
   useEffect(() => {
-    setValue("slug", slug as string);
+    setValue("slug", props.slug as string);
 
     if (isEditMode && props.defaultContent) {
       reset(props.defaultContent);
@@ -74,7 +74,7 @@ export default function CreateEditGajiPokokTemplateForm(
   //edit
   const { mutate: editTemplateMutation, isPending: editTemplateLoading } =
     useEditTemplate({
-      slug: slug as string,
+      slug: props.slug as string,
       mutationConfig: {
         onError: (error) => {
           toast.error(error.message);
@@ -86,6 +86,33 @@ export default function CreateEditGajiPokokTemplateForm(
     });
 
   const isWorking = createTemplateLoading || editTemplateLoading;
+
+  const insertVariable = (variable: string) => {
+    const textarea = textareaRef.current;
+
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+
+    const newContent =
+      content.substring(0, start) + variable + content.substring(end);
+
+    setValue("content", newContent, {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
+
+    requestAnimationFrame(() => {
+      textarea.focus();
+
+      const cursorPosition = start + variable.length;
+
+      textarea.setSelectionRange(cursorPosition, cursorPosition);
+    });
+  };
+
+  const content = watch("content");
 
   const onSubmit = (data: z.infer<typeof insertTemplateSchema>) => {
     if (!isEditMode) {
@@ -99,25 +126,51 @@ export default function CreateEditGajiPokokTemplateForm(
 
   return (
     <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
-      <FieldGroup>
-        <Controller
-          name="content"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="content">Template</FieldLabel>
-              <Textarea
-                {...field}
-                aria-invalid={fieldState.invalid}
-                name="content"
-                id="content"
-                placeholder="Tulis template pesan..."
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
-      </FieldGroup>
+      <div className="flex flex-col gap-4">
+        <FieldGroup>
+          <Controller
+            name="content"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="content">Template</FieldLabel>
+                <Textarea
+                  {...field}
+                  ref={(element) => {
+                    register("content").ref(element);
+                    textareaRef.current = element;
+                  }}
+                  aria-invalid={fieldState.invalid}
+                  name="content"
+                  id="content"
+                  placeholder="Tulis template pesan..."
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+        </FieldGroup>
+
+        <div>
+          <p className="font-semibold mb-2">Variable yang tersedia :</p>
+          <div className="h-fit flex flex-wrap gap-1">
+            {props.templateVariables.map((variable) => (
+              <Button
+                className="cursor-pointer"
+                key={variable.value}
+                type="button"
+                variant="secondary"
+                size="xs"
+                onClick={() => insertVariable(variable.value)}>
+                {variable.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </div>
+
       <DialogFooter>
         <DialogClose render={<Button variant="outline">Batal</Button>} />
         <Button type="submit">

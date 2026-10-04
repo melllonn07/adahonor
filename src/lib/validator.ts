@@ -39,3 +39,29 @@ export const loginFormSchema = z.object({
   email: z.email("Email tidak valid").min(1, "Email Wajib diisi"),
   password: z.string().min(1, "password wajib diisi"),
 });
+
+export const insertWithLinkSchema = z.object({
+  url: z.url().min(1, "url wajib diisi"),
+});
+
+export const insertTranslokSchema = z.object({
+  nama: z.string().min(1, "Nama wajib diisi").min(3, "Nama terlalu pendek"),
+  whatsapp: z.string().min(1, "Nomor whatsapp wajib diisi"),
+  kegiatan: z.string().min(1, "Nama wajib diisi").min(3, "Nama terlalu pendek"),
+  uang_harian: z.string(),
+  transport: z.string(),
+  penginapan: z.string(),
+  total: z.string(),
+});
+
+export const insertMakanKpaSchema = z.object({
+  nama: z.string().min(1, "Nama wajib diisi").min(3, "Nama terlalu pendek"),
+  whatsapp: z.string().min(1, "Nomor whatsapp wajib diisi"),
+  kegiatan: z.string().min(1, "Nama wajib diisi").min(3, "Nama terlalu pendek"),
+  kehadiran: z.string(),
+  tarif: z.string(),
+  jumlah: z.string(),
+  pph: z.string(),
+  total: z.string(),
+  uang_makan: z.string(),
+});

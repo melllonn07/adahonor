@@ -14,15 +14,18 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { useDeleteAllGajiPokok } from "@/hooks/gaji-pokok/useDeleteAllGajiPokok";
 import { Trash } from "lucide-react";
+import { useState } from "react";
 
 export default function DeleteRecordGajiPokok() {
+  const [openModal, setOpenModal] = useState<boolean>(false);
+
   const {
     mutate: deleteAllGajiPokokMutation,
     isPending: deleteAllGajiPokokLoading,
   } = useDeleteAllGajiPokok();
 
   return (
-    <Dialog>
+    <Dialog open={openModal} onOpenChange={setOpenModal}>
       <DialogTrigger
         render={
           <Button variant="destructive">
@@ -44,9 +47,11 @@ export default function DeleteRecordGajiPokok() {
           <DialogClose render={<Button variant="outline">Batal</Button>} />
           <Button
             variant="destructive"
-            onClick={() => deleteAllGajiPokokMutation()}
-            disabled={deleteAllGajiPokokLoading}
-          >
+            onClick={() => {
+              deleteAllGajiPokokMutation();
+              setOpenModal(false);
+            }}
+            disabled={deleteAllGajiPokokLoading}>
             {deleteAllGajiPokokLoading ? <Spinner /> : "Hapus Semua"}
           </Button>
         </DialogFooter>

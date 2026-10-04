@@ -34,18 +34,16 @@ export function NavMain({
 }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>Management Data</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
             key={item.title}
             defaultOpen={item.isActive}
             className="group/collapsible"
-            render={<SidebarMenuItem />}
-          >
+            render={<SidebarMenuItem />}>
             <CollapsibleTrigger
-              render={<SidebarMenuButton tooltip={item.title} />}
-            >
+              render={<SidebarMenuButton tooltip={item.title} />}>
               {item.icon}
               <span>{item.title}</span>
               <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />

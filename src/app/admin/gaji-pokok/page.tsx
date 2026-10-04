@@ -1,8 +1,10 @@
 import BatchNotificationButton from "@/components/BatchNotificationButton";
-import GajiPokokTable from "@/components/features/gaji-pokok/GajiPokokTable";
-import GajiPokokImport from "@/components/features/export-spreadsheet/GajiPokokImport";
-import GajiPokokMessageTemplate from "@/components/features/template/GajiPokokMessageTemplate";
+import GajiPokokImport from "@/components/features/gaji-pokok/GajiPokokImport";
+import GajiPokokImportLink from "@/components/features/gaji-pokok/GajiPokokImportLink";
 import DeleteRecordGajiPokok from "@/components/features/gaji-pokok/DeleteRecordGajiPokok";
+import GajiPokokTable from "@/components/features/gaji-pokok/GajiPokokTable";
+import MessageTemplate from "@/components/features/template/MessageTemplate";
+import { templateGajiPokokVariables } from "@/lib/utils";
 
 function Page() {
   return (
@@ -12,10 +14,13 @@ function Page() {
       </div>
       <div className="flex gap-2 sm:gap-4">
         <GajiPokokImport />
-        <GajiPokokMessageTemplate />
-        <BatchNotificationButton />
+        <GajiPokokImportLink />
+        <MessageTemplate templateVariables={templateGajiPokokVariables} />
+        <BatchNotificationButton
+          templateName="gaji-pokok"
+          source="gaji_tukin"
+        />
         <DeleteRecordGajiPokok />
-        {/* <AddModal /> */}
       </div>
 
       <div className="mt-8 w-full h-full">

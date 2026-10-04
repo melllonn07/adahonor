@@ -20,7 +20,7 @@ const fontMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BPS | Notifikasi",
+  title: "BPS | ADA HONOR",
   description: "Aplikasi notifikasi whatsapp gaji pegawai BPS",
 };
 
@@ -32,8 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable} antialiased`}
-      >
+        className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable} antialiased`}>
         <QueryProvider>{children}</QueryProvider>
         <Toaster position="top-center" richColors theme="light" />
       </body>

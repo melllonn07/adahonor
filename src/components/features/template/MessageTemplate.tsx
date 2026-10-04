@@ -9,18 +9,25 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { FileTypeCorner } from "lucide-react";
-import { useState } from "react";
-import CreateEditGajiPokokTemplateForm from "./GajiPokokTemplateForm";
-import { useTemplate } from "@/hooks/template/useTemplate";
 import { Spinner } from "@/components/ui/spinner";
+import { useTemplate } from "@/hooks/template/useTemplate";
+import { FileTypeCorner } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import TemplateForm from "./TemplateForm";
 
-export default function GajiPokokMessageTemplate() {
+export default function MessageTemplate({
+  templateVariables,
+}: {
+  templateVariables: Record<string, string>[];
+}) {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const slug = pathname.split("/").at(2);
 
   const { data: message_template, isLoading: fetchTemplateLoading } =
     useTemplate({
-      slug: "gaji-pokok",
+      slug: slug as string,
     });
 
   return (
@@ -33,7 +40,7 @@ export default function GajiPokokMessageTemplate() {
           </Button>
         }
       />
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Template Pesan</DialogTitle>
           <DialogDescription>
@@ -43,9 +50,11 @@ export default function GajiPokokMessageTemplate() {
         {fetchTemplateLoading ? (
           <Spinner className="mx-auto" />
         ) : (
-          <CreateEditGajiPokokTemplateForm
+          <TemplateForm
             handleModal={setIsOpen}
             defaultContent={message_template}
+            slug={slug as string}
+            templateVariables={templateVariables}
           />
         )}
       </DialogContent>

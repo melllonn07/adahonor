@@ -12,10 +12,51 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useState } from "react";
+import { toast } from "sonner";
 
-const BatchNotificationButton = () => {
-  const onSubmit = () => {
-    console.log("terkirim!!!!!");
+const BatchNotificationButton = ({
+  templateName,
+  source,
+}: {
+  templateName: string;
+  source: string;
+}) => {
+  const [loading, setLoading] = useState(false);
+
+  const handleSendNotification = async () => {
+    try {
+      setLoading(true);
+
+      const response = await fetch("/api/fonnte", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ templateName, source }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Gagal mengirim notifikasi");
+      }
+
+      console.log("Hasil:", data);
+
+      toast.success(
+        `Notifikasi selesai!\n\n` +
+          `Total: ${data.total}\n` +
+          `Berhasil: ${data.sent}\n` +
+          `Gagal: ${data.failed}`,
+      );
+    } catch (error) {
+      console.error(error);
+
+      alert(error instanceof Error ? error.message : "Terjadi kesalahan");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -24,8 +65,7 @@ const BatchNotificationButton = () => {
         render={
           <Button
             variant="default"
-            className="bg-green-500 text-green-50 hover:bg-green-400"
-          >
+            className="bg-green-500 text-green-50 hover:bg-green-400">
             <Send />
             Kirim Batch Notifikasi
           </Button>
@@ -42,8 +82,12 @@ const BatchNotificationButton = () => {
 
         <DialogFooter>
           <DialogClose render={<Button variant="outline">Batal</Button>} />
-          <Button type="submit" onClick={() => onSubmit}>
-            Kirim
+          <Button
+            type="button"
+            onClick={handleSendNotification}
+            disabled={loading}
+            className="rounded-md bg-black px-4 py-2 text-white disabled:opacity-50">
+            {loading ? "Mengirim..." : "Kirim Notifikasi"}
           </Button>
         </DialogFooter>
       </DialogContent>
