@@ -10,7 +10,7 @@ function Page() {
   return (
     <div className="w-full h-full">
       <div className="mb-8">
-        <p className="page-title">Translok</p>
+        <p className="page-title">Uang Makan dan Honor KPA</p>
       </div>
       <div className="flex gap-2 sm:gap-4">
         <MakanKpaImport />
