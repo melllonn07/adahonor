@@ -1,9 +1,9 @@
 import BatchNotificationButton from "@/components/BatchNotificationButton";
 import DeleteRecordMakanKpa from "@/components/features/makan-kpa/DeleteRecordMakanKpa";
+import MakanKpaImport from "@/components/features/makan-kpa/MakanKpaImport";
 import MakanKpaImportLink from "@/components/features/makan-kpa/MakanKpaImportLink";
 import MakanKpaTable from "@/components/features/makan-kpa/MakanKpaTable";
 import MessageTemplate from "@/components/features/template/MessageTemplate";
-import TranslokImport from "@/components/features/translok/TranslokImport";
 import { templateMakanKpaVariables } from "@/lib/utils";
 
 function Page() {
@@ -13,7 +13,7 @@ function Page() {
         <p className="page-title">Translok</p>
       </div>
       <div className="flex gap-2 sm:gap-4">
-        <TranslokImport />
+        <MakanKpaImport />
         <MakanKpaImportLink />
         <MessageTemplate templateVariables={templateMakanKpaVariables} />
         <BatchNotificationButton templateName="makan-kpa" source="makan-kpa" />
