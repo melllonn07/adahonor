@@ -1,5 +1,6 @@
 import {
   insertGajiPokokSchema,
+  insertHonorMakanSchema,
   insertMakanKpaSchema,
   insertTemplateSchema,
   insertTranslokSchema,
@@ -21,5 +22,9 @@ export type Translok = z.infer<typeof insertTranslokSchema> & {
 };
 
 export type MakanKpa = z.infer<typeof insertMakanKpaSchema> & {
+  id: string;
+};
+
+export type HonorMakan = z.infer<typeof insertHonorMakanSchema> & {
   id: string;
 };

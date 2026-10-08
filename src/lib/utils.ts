@@ -57,3 +57,15 @@ export const templateMakanKpaVariables = [
   { label: "Total", value: "{{total}}" },
   { label: "Uang Makan", value: "{{uang_makan}}" },
 ];
+
+export const templateHonorMakanVariables = [
+  { label: "Nama", value: "{{nama}}" },
+  { label: "Whatsapp", value: "{{whatsapp}}" },
+  { label: "Kegiatan", value: "{{kegiatan}}" },
+  { label: "Satuan Upah", value: "{{satuan_upah}}" },
+  { label: "Upah", value: "{{upah}}" },
+  { label: "Satuan", value: "{{satuan}}" },
+  { label: "Jumlah", value: "{{jumlah}}" },
+  { label: "PPH 21", value: "{{pph_21}}" },
+  { label: "Total", value: "{{total}}" },
+];

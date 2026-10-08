@@ -65,3 +65,15 @@ export const insertMakanKpaSchema = z.object({
   total: z.string(),
   uang_makan: z.string(),
 });
+
+export const insertHonorMakanSchema = z.object({
+  nama: z.string().min(1, "Nama wajib diisi").min(3, "Nama terlalu pendek"),
+  whatsapp: z.string().min(1, "Nomor whatsapp wajib diisi"),
+  kegiatan: z.string().min(1, "Nama wajib diisi").min(3, "Nama terlalu pendek"),
+  satuan_upah: z.string(),
+  upah: z.string(),
+  satuan: z.string(),
+  jumlah: z.string(),
+  pph_21: z.string(),
+  total: z.string(),
+});

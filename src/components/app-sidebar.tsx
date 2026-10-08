@@ -41,6 +41,10 @@ const data = {
           title: "Uang Makan & KPA",
           url: "/admin/makan-kpa",
         },
+        {
+          title: "Uang Makan/Honor",
+          url: "/admin/honor-makan",
+        },
       ],
     },
   ],
@@ -52,7 +56,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <Link
           href="/admin"
-          className="flex gap-2 py-2 hover:bg-indigo-100 rounded-sm duration-300 transition-all">
+          className="flex gap-2 py-2 hover:bg-indigo-100 rounded-sm duration-300 transition-all"
+        >
           <div className="relative aspect-square size-8 ">
             <Image
               src={"/bps.webp"}
