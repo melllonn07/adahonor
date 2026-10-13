@@ -8,26 +8,27 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { LucideIcon } from "lucide-react";
 import Link from "next/link";
 
 export function NavProjects({
-  projects,
+  details,
 }: {
-  projects: {
+  details: {
     name: string;
     url: string;
-    icon: React.ReactNode;
+    icon: LucideIcon;
   }[];
 }) {
   const { isMobile } = useSidebar();
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Laporan</SidebarGroupLabel>
+      <SidebarGroupLabel>Lain lain</SidebarGroupLabel>
       <SidebarMenu>
-        {projects.map((item) => (
+        {details.map((item) => (
           <SidebarMenuItem key={item.name}>
             <SidebarMenuButton render={<Link href={item.url} />}>
-              {item.icon}
+              <item.icon />
               <span>{item.name}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>

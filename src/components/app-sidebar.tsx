@@ -11,9 +11,10 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { TerminalSquareIcon } from "lucide-react";
+import { MailClock, NotebookText, TerminalSquareIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { NavProjects } from "./nav-projects";
 
 // This is sample data.
 const data = {
@@ -48,6 +49,19 @@ const data = {
       ],
     },
   ],
+
+  details: [
+    {
+      name: "Design Engineering",
+      url: "/admin/notifikasi-terjadwal",
+      icon: MailClock,
+    },
+    {
+      name: "Laporan",
+      url: "/admin/laporan",
+      icon: NotebookText,
+    },
+  ],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -56,8 +70,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <Link
           href="/admin"
-          className="flex gap-2 py-2 hover:bg-indigo-100 rounded-sm duration-300 transition-all"
-        >
+          className="flex gap-2 py-2 hover:bg-indigo-100 rounded-sm duration-300 transition-all">
           <div className="relative aspect-square size-8 ">
             <Image
               src={"/bps.webp"}
@@ -74,6 +87,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
+        <NavProjects details={data.details} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />
