@@ -22,7 +22,7 @@ async function main() {
   const client = new Client({ token });
 
   const result = await client.schedules.create({
-    destination: `${appUrl}/api/cron/process-scheduled-notifications`,
+    destination: `${appUrl}/api/cron/proccess-scheduled-notifications`,
     scheduleId: "scheduled-notification-dispatcher",
     cron: "*/5 * * * *",
   });
