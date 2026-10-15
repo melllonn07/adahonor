@@ -10,8 +10,22 @@ import { verifySignatureAppRouter } from "@upstash/qstash/nextjs";
 import { NextResponse } from "next/server";
 
 async function handler() {
+  console.log("[CRON] Handler dipanggil");
+
   const supabase = createAdminClient();
   const { data: jobs, error } = await supabase.rpc("claim_due_notifications");
+
+  //
+  console.log("[CRON] Hasil claim:", {
+    count: jobs?.length ?? 0,
+    error: error?.message ?? null,
+    //eslint-disable-next-line
+    jobs: jobs?.map((job: any) => ({
+      id: job.id,
+      status: job.status,
+      scheduled_at: job.scheduled_at,
+    })),
+  });
 
   if (error) {
     console.error("Failed to claim notifications:", error);
