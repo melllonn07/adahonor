@@ -77,3 +77,14 @@ export const insertHonorMakanSchema = z.object({
   pph_21: z.string(),
   total: z.string(),
 });
+
+export const insertNotificationSchema = z.object({
+  templateSlug: z.string().trim().min(1, "Template wajib dipilih"),
+  scheduledAt: z.iso.datetime({ local: true }),
+  recipientSource: z.enum([
+    "gaji-pokok",
+    "honor-makan",
+    "makan-kpa",
+    "translok",
+  ]),
+});

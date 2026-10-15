@@ -52,14 +52,9 @@ const data = {
 
   details: [
     {
-      name: "Design Engineering",
+      name: "Notifikasi Terjadwal",
       url: "/admin/notifikasi-terjadwal",
       icon: MailClock,
-    },
-    {
-      name: "Laporan",
-      url: "/admin/laporan",
-      icon: NotebookText,
     },
   ],
 };

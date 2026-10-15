@@ -2,6 +2,7 @@ import {
   insertGajiPokokSchema,
   insertHonorMakanSchema,
   insertMakanKpaSchema,
+  insertNotificationSchema,
   insertTemplateSchema,
   insertTranslokSchema,
 } from "@/lib/validator";
@@ -26,5 +27,9 @@ export type MakanKpa = z.infer<typeof insertMakanKpaSchema> & {
 };
 
 export type HonorMakan = z.infer<typeof insertHonorMakanSchema> & {
+  id: string;
+};
+
+export type Notification = z.infer<typeof insertNotificationSchema> & {
   id: string;
 };
