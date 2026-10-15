@@ -42,11 +42,17 @@ async function handler() {
     let accpeted = 0;
 
     try {
-      // Sumber penerima dipilih di server, bukan dari nama
-      // tabel yang dikirim user melalui request.
       const employees = await getRecipients(job.recipient_source);
+      console.log("[CRON] Recipient sample:", {
+        recipientSource: job.recipient_source,
+        employee: employees[0],
+      });
 
       const template = await getTemplateBySlug(job.template_slug);
+      console.log("[CRON] Template:", {
+        type: typeof template,
+        value: template,
+      });
 
       for (const employee of employees) {
         try {
