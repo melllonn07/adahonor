@@ -56,7 +56,7 @@ async function handler() {
 
       for (const employee of employees) {
         try {
-          const message = replaceTemplate(template, employee);
+          const message = replaceTemplate(template.content, employee);
 
           const response = await sendFonnteMessage({
             target: employee.whatsapp,
