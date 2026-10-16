@@ -80,7 +80,7 @@ async function handler() {
         }
       }
 
-      const status = failed === 0 ? "accpeted" : "failed";
+      const status = failed === 0 ? "accepted" : "failed";
 
       const { error: updateError } = await supabase
         .from("scheduled_notifications")

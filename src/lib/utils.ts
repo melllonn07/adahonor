@@ -69,3 +69,20 @@ export const templateHonorMakanVariables = [
   { label: "PPH 21", value: "{{pph_21}}" },
   { label: "Total", value: "{{total}}" },
 ];
+
+// date formatter
+
+export function dateFormatter(date: string) {
+  const formattedDate = new Date(date).toLocaleString("id-ID", {
+    timeZone: "Asia/Jakarta",
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+
+  return formattedDate;
+}

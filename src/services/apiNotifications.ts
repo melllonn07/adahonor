@@ -84,3 +84,50 @@ export async function getNotifications() {
 
   return scheduled_notifications;
 }
+
+//==================================================== delete
+export async function deleteNotification(id: string) {
+  try {
+    if (!id) {
+      return {
+        success: false as const,
+        error: "ID jadwal tidak valid",
+      };
+    }
+
+    const supabase = await createClient();
+
+    const { data, error } = await supabase
+      .from("scheduled_notifications")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      console.error("Delete notification error:", error);
+
+      return {
+        success: false as const,
+        error: "Gagal menghapus jadwal notifikasi",
+      };
+    }
+
+    if (!data) {
+      return {
+        success: false as const,
+        error: "Jadwal tidak ditemukan atau sudah mulai diproses",
+      };
+    }
+
+    return {
+      success: true as const,
+      message: "Jadwal notifikasi berhasil dihapus",
+    };
+  } catch (error) {
+    console.error("Delete notification:", error);
+
+    return {
+      success: false as const,
+      error: "Terjadi kesalahan saat menghapus jadwal",
+    };
+  }
+}
