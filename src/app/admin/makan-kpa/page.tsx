@@ -12,7 +12,7 @@ function Page() {
       <div className="mb-8">
         <p className="page-title">Uang Makan dan Honor KPA</p>
       </div>
-      <div className="flex gap-2 sm:gap-4">
+      <div className="flex flex-wrap gap-2 sm:gap-4">
         <MakanKpaImport />
         <MakanKpaImportLink />
         <MessageTemplate templateVariables={templateMakanKpaVariables} />
