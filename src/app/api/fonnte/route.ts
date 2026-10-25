@@ -5,6 +5,7 @@ import { getTemplateBySlug } from "@/services/apiTemplate";
 import { replaceTemplate } from "@/lib/utils";
 import { getTransloks } from "@/services/apiTranslok";
 import { getMakanKpas } from "@/services/apiMakanKpa";
+import { getHonorMakans } from "@/services/apiMakanHonor";
 
 export async function POST(req: Request) {
   try {
@@ -43,6 +44,10 @@ export async function POST(req: Request) {
 
       case "makan_kpa":
         employees = await getMakanKpas();
+        break;
+
+      case "honor_makan":
+        employees = await getHonorMakans();
         break;
 
       default:
