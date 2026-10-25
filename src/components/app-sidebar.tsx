@@ -39,11 +39,11 @@ const data = {
           url: "/admin/translok",
         },
         {
-          title: "Uang Makan & KPA",
+          title: "Uang Makan",
           url: "/admin/makan-kpa",
         },
         {
-          title: "Uang Makan/Honor",
+          title: "Uang Honor",
           url: "/admin/honor-makan",
         },
       ],

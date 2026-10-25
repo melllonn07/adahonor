@@ -60,7 +60,7 @@ export default function HonorMakanImportLink() {
         render={
           <Button variant="default">
             <Sheet className="stroke-blue-50" />
-            Import Link
+            Import Spreadsheet
           </Button>
         }
       />
@@ -95,8 +95,7 @@ export default function HonorMakanImportLink() {
             <Button
               className="w-full"
               type="submit"
-              disabled={createWithLinkLoading}
-            >
+              disabled={createWithLinkLoading}>
               {createWithLinkLoading ? <Spinner /> : "Import"}
             </Button>
           </DialogFooter>

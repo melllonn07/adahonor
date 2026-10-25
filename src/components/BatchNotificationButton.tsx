@@ -67,7 +67,7 @@ const BatchNotificationButton = ({
             variant="default"
             className="bg-green-500 text-green-50 hover:bg-green-400">
             <Send />
-            Kirim Batch Notifikasi
+            Kirim
           </Button>
         }
       />

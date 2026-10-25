@@ -113,8 +113,7 @@ export default function GajiPokokImport() {
             <Button
               className="w-full"
               disabled={createGajiPokokLoading}
-              onClick={handleSubmit}
-            >
+              onClick={handleSubmit}>
               {createGajiPokokLoading ? <Spinner /> : "Import"}
             </Button>
           </DialogFooter>

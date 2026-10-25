@@ -60,7 +60,7 @@ export default function TranslokImportLink() {
         render={
           <Button variant="default">
             <Sheet className="stroke-blue-50" />
-            Import Link
+            Import Spreadsheet
           </Button>
         }
       />
