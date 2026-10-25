@@ -80,7 +80,7 @@ export async function POST(req: Request) {
         });
 
         // Jeda antar pesan
-        await new Promise((resolve) => setTimeout(resolve, 2000));
+        await new Promise((resolve) => setTimeout(resolve, 60000));
       } catch (error) {
         results.push({
           employeeId: employee.id,
