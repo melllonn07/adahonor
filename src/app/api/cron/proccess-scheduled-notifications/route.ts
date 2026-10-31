@@ -70,6 +70,8 @@ async function handler() {
           }
 
           accpeted++;
+          // Jeda antar pesan
+          await new Promise((resolve) => setTimeout(resolve, 60000));
         } catch (error) {
           failed++;
 
