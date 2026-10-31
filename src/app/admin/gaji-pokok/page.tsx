@@ -5,8 +5,14 @@ import DeleteRecordGajiPokok from "@/components/features/gaji-pokok/DeleteRecord
 import GajiPokokTable from "@/components/features/gaji-pokok/GajiPokokTable";
 import MessageTemplate from "@/components/features/template/MessageTemplate";
 import { templateGajiPokokVariables } from "@/lib/utils";
+import CreateNotificationForm from "@/components/features/notifikasi/CreateNotificationForm";
 
 function Page() {
+  const notificationData = {
+    templateSlug: "gaji-pokok",
+    recipientSource: "gaji-pokok",
+  };
+
   return (
     <div className="w-full h-full">
       <div className="mb-8">
@@ -21,6 +27,7 @@ function Page() {
           source="gaji_tukin"
         />
         <DeleteRecordGajiPokok />
+        <CreateNotificationForm notificationData={notificationData} />
       </div>
 
       <div className="mt-8 w-full h-full">

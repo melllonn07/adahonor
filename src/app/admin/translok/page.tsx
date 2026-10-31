@@ -1,4 +1,5 @@
 import BatchNotificationButton from "@/components/BatchNotificationButton";
+import CreateNotificationForm from "@/components/features/notifikasi/CreateNotificationForm";
 import MessageTemplate from "@/components/features/template/MessageTemplate";
 import DeleteRecordTranslok from "@/components/features/translok/DeleteRecordTranslok";
 import TranslokImport from "@/components/features/translok/TranslokImport";
@@ -7,6 +8,11 @@ import TranslokTable from "@/components/features/translok/TranslokTable";
 import { templateTranslokVariables } from "@/lib/utils";
 
 function Page() {
+  const notificationData = {
+    templateSlug: "translok",
+    recipientSource: "translok",
+  };
+
   return (
     <div className="w-full h-full">
       <div className="mb-8">
@@ -18,6 +24,7 @@ function Page() {
         <MessageTemplate templateVariables={templateTranslokVariables} />
         <BatchNotificationButton templateName="translok" source="translok" />
         <DeleteRecordTranslok />
+        <CreateNotificationForm notificationData={notificationData} />
       </div>
 
       <div className="mt-8 w-full h-full">

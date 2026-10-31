@@ -3,10 +3,16 @@ import DeleteRecordHonorMakan from "@/components/features/honor-makan/DeleteReco
 import HonorMakanImport from "@/components/features/honor-makan/HonorMakanImport";
 import HonorMakanImportLink from "@/components/features/honor-makan/HonorMakanImportLink";
 import HonorMakanTable from "@/components/features/honor-makan/HonorMakanTable";
+import CreateNotificationForm from "@/components/features/notifikasi/CreateNotificationForm";
 import MessageTemplate from "@/components/features/template/MessageTemplate";
 import { templateHonorMakanVariables } from "@/lib/utils";
 
 function Page() {
+  const notificationData = {
+    templateSlug: "honor-makan",
+    recipientSource: "honor-makan",
+  };
+
   return (
     <div className="w-full h-full">
       <div className="mb-8">
@@ -21,6 +27,7 @@ function Page() {
           source="honor_makan"
         />
         <DeleteRecordHonorMakan />
+        <CreateNotificationForm notificationData={notificationData} />
       </div>
 
       <div className="mt-8 w-full h-full">

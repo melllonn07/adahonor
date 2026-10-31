@@ -35,9 +35,17 @@ import { insertNotificationSchema } from "@/lib/validator";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
 import { CalendarClock, CalendarDays } from "lucide-react";
+import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import z from "zod";
+
+type CreateNotificationFormProps = {
+  notificationData?: {
+    templateSlug: string;
+    recipientSource: string;
+  };
+};
 
 const initialValues: z.infer<typeof insertNotificationSchema> = {
   templateSlug: "",
@@ -45,10 +53,20 @@ const initialValues: z.infer<typeof insertNotificationSchema> = {
   scheduledAt: "",
 };
 
-export default function CreateNotificationForm() {
+export default function CreateNotificationForm(
+  props: CreateNotificationFormProps,
+) {
+  const [modalOpen, setModalOpen] = useState<boolean>(false);
+
   const form = useForm<z.infer<typeof insertNotificationSchema>>({
     resolver: zodResolver(insertNotificationSchema),
-    defaultValues: initialValues,
+    defaultValues: props.notificationData
+      ? ({
+          templateSlug: props.notificationData.templateSlug,
+          recipientSource: props.notificationData.recipientSource,
+          scheduledAt: "",
+        } as z.infer<typeof insertNotificationSchema>)
+      : initialValues,
   });
 
   const recipientSource = useWatch({
@@ -77,10 +95,12 @@ export default function CreateNotificationForm() {
 
   const onSubmit = (data: z.infer<typeof insertNotificationSchema>) => {
     createNotification(data);
+    form.reset();
+    setModalOpen(false);
   };
 
   return (
-    <Dialog>
+    <Dialog open={modalOpen} onOpenChange={setModalOpen}>
       <DialogTrigger
         render={
           <Button variant="default">
@@ -103,7 +123,9 @@ export default function CreateNotificationForm() {
               name="recipientSource"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field
+                  data-invalid={fieldState.invalid}
+                  hidden={props.notificationData ? true : false}>
                   <FieldLabel htmlFor="recipientSource">
                     Sumber Tabel
                   </FieldLabel>
