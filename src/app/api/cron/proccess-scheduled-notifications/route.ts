@@ -1,4 +1,4 @@
-import { sendFonnteMessage } from "@/lib/fonnte";
+import { sendFonnteBatch } from "@/lib/fonnte";
 import { createAdminClient } from "@/lib/supabase/supabaseAdmin";
 import { replaceTemplate } from "@/lib/utils";
 import { getGajiPokoks } from "@/services/apiGajiPokok";
@@ -54,32 +54,25 @@ async function handler() {
         value: template,
       });
 
-      for (const employee of employees) {
-        try {
-          const message = replaceTemplate(template.content, employee);
+      const recipients = (employees ?? []).map((employee) => ({
+        employeeId: employee.id,
+        name: employee.nama,
+        target: employee.whatsapp,
+        message: replaceTemplate(template.content, employee),
+      }));
 
-          const response = await sendFonnteMessage({
-            target: employee.whatsapp,
-            message,
-          });
+      const batchResult = await sendFonnteBatch(recipients, {
+        delaySeconds: 60,
+      });
 
-          if (!response.status) {
-            throw new Error(
-              response.reason || "Fonnte menolak pengiriman pesan",
-            );
-          }
+      accpeted = batchResult.sent;
+      failed = batchResult.failed;
 
-          accpeted++;
-          // Jeda antar pesan
-          await new Promise((resolve) => setTimeout(resolve, 60000));
-        } catch (error) {
-          failed++;
-
-          console.error("Failed to send notification:", {
-            scheduleId: job.id,
-            error,
-          });
-        }
+      if (failed > 0) {
+        console.error("Failed to send notification:", {
+          scheduleId: job.id,
+          failures: batchResult.results.filter((item) => !item.success),
+        });
       }
 
       const status = failed === 0 ? "accepted" : "failed";

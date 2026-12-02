@@ -125,7 +125,8 @@ export default function CreateNotificationForm(
               render={({ field, fieldState }) => (
                 <Field
                   data-invalid={fieldState.invalid}
-                  hidden={props.notificationData ? true : false}>
+                  hidden={props.notificationData ? true : false}
+                >
                   <FieldLabel htmlFor="recipientSource">
                     Sumber Tabel
                   </FieldLabel>
@@ -133,11 +134,13 @@ export default function CreateNotificationForm(
                   <Select
                     name={field.name}
                     value={field.value}
-                    onValueChange={field.onChange}>
+                    onValueChange={field.onChange}
+                  >
                     <SelectTrigger
                       id="recipientSource"
                       aria-invalid={fieldState.invalid}
-                      className="w-full">
+                      className="w-full"
+                    >
                       <SelectValue placeholder="Pilih sumber tabel" />
                     </SelectTrigger>
 
@@ -145,8 +148,8 @@ export default function CreateNotificationForm(
                       <SelectItem value="gaji-pokok">
                         Gaji Pokok/Tukin
                       </SelectItem>
-                      <SelectItem value="honor-makan">Honor Makan</SelectItem>
-                      <SelectItem value="makan-kpa">Makan KPA</SelectItem>
+                      <SelectItem value="honor-makan">Honor</SelectItem>
+                      <SelectItem value="makan-kpa">Makan</SelectItem>
                       <SelectItem value="translok">Translok</SelectItem>
                     </SelectContent>
                   </Select>
@@ -185,7 +188,8 @@ export default function CreateNotificationForm(
                               type="button"
                               variant="outline"
                               className="flex-1 justify-start font-normal"
-                              aria-invalid={fieldState.invalid}>
+                              aria-invalid={fieldState.invalid}
+                            >
                               <CalendarDays className="mr-2 size-4" />
                               {selectedDate
                                 ? format(selectedDate, "dd MMM yyyy")

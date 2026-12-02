@@ -52,7 +52,7 @@ const data = {
 
   details: [
     {
-      name: "Notifikasi Terjadwal",
+      name: "History Pesan",
       url: "/admin/notifikasi-terjadwal",
       icon: MailClock,
     },
@@ -65,7 +65,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader>
         <Link
           href="/admin"
-          className="flex gap-2 py-2 hover:bg-indigo-100 rounded-sm duration-300 transition-all">
+          className="flex gap-2 py-2 hover:bg-indigo-100 rounded-sm duration-300 transition-all"
+        >
           <div className="relative aspect-square size-8 ">
             <Image
               src={"/bps.webp"}
@@ -75,8 +76,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             />
           </div>
           <div className="grid flex-1 text-left text-sm leading-tight">
-            <span className="truncate font-medium">BPS Muara Enim</span>
-            <span className="truncate text-xs">Aplikasi Notifikasi</span>
+            <span className="truncate font-medium">ADA HONOR</span>
+            <span className="truncate text-xs">
+              Asisten Digital Notifikasi Honor dan Perjadin
+            </span>
           </div>
         </Link>
       </SidebarHeader>

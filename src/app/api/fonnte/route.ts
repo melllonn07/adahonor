@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sendFonnteMessage } from "@/lib/fonnte";
+import { sendFonnteBatch } from "@/lib/fonnte";
 import { getGajiPokoks } from "@/services/apiGajiPokok";
 import { getTemplateBySlug } from "@/services/apiTemplate";
 import { replaceTemplate } from "@/lib/utils";
@@ -62,48 +62,21 @@ export async function POST(req: Request) {
 
     const { content: template } = await getTemplateBySlug(templateName);
 
-    const results = [];
+    const recipients = (employees ?? []).map((employee) => ({
+      employeeId: employee.id,
+      name: employee.nama,
+      target: employee.whatsapp,
+      message: replaceTemplate(template, employee),
+    }));
 
-    for (const employee of employees) {
-      try {
-        // TODO: GANTI KE TEMPLATE
-        const message = replaceTemplate(template, employee);
-
-        const result = await sendFonnteMessage({
-          target: employee.whatsapp,
-          message,
-        });
-
-        console.log("FONNTE RESPONSE:", result);
-
-        results.push({
-          employeeId: employee.id,
-          name: employee.nama,
-          phone: employee.whatsapp,
-          success: result.status,
-          reason: result.reason,
-        });
-
-        // Jeda antar pesan
-        await new Promise((resolve) => setTimeout(resolve, 60000));
-      } catch (error) {
-        results.push({
-          employeeId: employee.id,
-          name: employee.nama,
-          phone: employee.whatsapp,
-          success: false,
-          reason: error instanceof Error ? error.message : "Unknown error",
-        });
-      }
-    }
-
-    const success = results.filter((item) => item.success).length;
-    const failed = results.filter((item) => !item.success).length;
+    const { total, sent, failed, results } = await sendFonnteBatch(recipients, {
+      delaySeconds: 60,
+    });
 
     return NextResponse.json({
       success: true,
-      total: results.length,
-      sent: success,
+      total,
+      sent,
       failed,
       results,
     });

@@ -23,6 +23,7 @@ const BatchNotificationButton = ({
   source: string;
 }) => {
   const [loading, setLoading] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const handleSendNotification = async () => {
     try {
@@ -44,10 +45,13 @@ const BatchNotificationButton = ({
 
       console.log("Hasil:", data);
 
+      // Tutup popup setelah berhasil
+      setOpen(false);
+
       toast.success(
-        `Notifikasi selesai!\n\n` +
+        `Notifikasi diproses (jeda 1 menit per kontak)!\n\n` +
           `Total: ${data.total}\n` +
-          `Berhasil: ${data.sent}\n` +
+          `Masuk antrean: ${data.sent}\n` +
           `Gagal: ${data.failed}`,
       );
     } catch (error) {
@@ -60,12 +64,13 @@ const BatchNotificationButton = ({
   };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
           <Button
             variant="default"
-            className="bg-green-500 text-green-50 hover:bg-green-400">
+            className="bg-green-500 text-green-50 hover:bg-green-400"
+          >
             <Send />
             Kirim
           </Button>
@@ -86,7 +91,8 @@ const BatchNotificationButton = ({
             type="button"
             onClick={handleSendNotification}
             disabled={loading}
-            className="rounded-md bg-black px-4 py-2 text-white disabled:opacity-50">
+            className="rounded-md bg-black px-4 py-2 text-white disabled:opacity-50"
+          >
             {loading ? "Mengirim..." : "Kirim Notifikasi"}
           </Button>
         </DialogFooter>

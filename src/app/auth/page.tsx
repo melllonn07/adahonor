@@ -13,10 +13,20 @@ export default function Page() {
           className="object-cover"
         />
       </div>
-      <div className="p-2 w-full h-screen flex flex-col items-center justify-center gap-8">
+      <div className="p-2 w-full h-screen flex flex-col items-center justify-center gap-6">
+        <Image
+          src="/bps.webp"
+          alt="Logo ADA HONOR"
+          width={80}
+          height={80}
+          priority
+          className="drop-shadow-lg"
+        />
         <h1 className="text-4xl text-center font-semibold text-white">
-          Selamat Datang di <br /> Aplikasi Notifikasi Gaji Pegawai BPS
-          Kabupaten Muara Enim
+          ADA HONOR <br />
+          <span className="text-xl font-normal">
+            Asisten Digital Notifikasi Honor dan Perjadin
+          </span>
         </h1>
         <div className="w-full max-w-md">
           <LoginForm />
