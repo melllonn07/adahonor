@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
 import { dateFormatter } from "@/lib/utils";
+import { PanduanModal } from "@/components/features/admin/PanduanModal";
 
 type ScheduledNotificationRow = {
   id: string;
@@ -68,7 +69,7 @@ const QUICK_GUIDES = [
   {
     title: "1. Import Data Pegawai",
     description:
-      "Pilih salah satu kategori lalu unggah file Excel/CSV atau masukkan link Google Spreadsheet.",
+      "Pilih salah satu kategori lalu unggah file Excel/CSV atau masukkan link Google Spreadsheet, format penamaan tabel harus sesuai.",
     icon: FileSpreadsheet,
   },
   {
@@ -154,29 +155,37 @@ export default async function Page() {
 
   return (
     <div className="space-y-6 pb-6">
+      {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
             Halo, Selamat Datang di ADA HONOR
           </h1>
+
           <p className="text-sm text-muted-foreground">
             BPS Muara Enim &bull; Total {totalRecipients} data penerima aktif di
             4 kategori.
           </p>
         </div>
 
-        <Link
-          href="/admin/notifikasi-terjadwal"
-          className="inline-flex h-9 w-fit items-center gap-2 rounded-lg border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted"
-        >
-          <History className="size-4" />
-          History Pesan
-        </Link>
+        <div className="flex items-center gap-2">
+          <PanduanModal />
+
+          <Link
+            href="/admin/notifikasi-terjadwal"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted"
+          >
+            <History className="size-4" />
+            History Pesan
+          </Link>
+        </div>
       </div>
 
+      {/* Menu Kategori */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {categories.map((category) => {
           const Icon = category.icon;
+
           return (
             <Link key={category.href} href={category.href} className="group">
               <Card className="h-full transition-all hover:ring-primary/40 hover:bg-accent/30">
@@ -184,14 +193,18 @@ export default async function Page() {
                   <CardTitle className="text-sm font-medium">
                     {category.title}
                   </CardTitle>
+
                   <div className="rounded-lg bg-primary/10 p-2 text-primary">
                     <Icon className="size-4" />
                   </div>
                 </CardHeader>
+
                 <CardContent className="space-y-1">
                   <div className="text-2xl font-bold">{category.count}</div>
+
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>{category.description}</span>
+
                     <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </CardContent>
@@ -201,15 +214,18 @@ export default async function Page() {
         })}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
-        <Card className="lg:col-span-3">
+      {/* Status Pengiriman */}
+      <div className="grid grid-cols-1 gap-4">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2">
             <div>
               <CardTitle>Status Pengiriman Pesan</CardTitle>
+
               <CardDescription>
                 Ringkasan antrean dan riwayat notifikasi WhatsApp terbaru
               </CardDescription>
             </div>
+
             <Link
               href="/admin/notifikasi-terjadwal"
               className="text-xs font-medium text-primary hover:underline"
@@ -217,6 +233,7 @@ export default async function Page() {
               Lihat semua
             </Link>
           </CardHeader>
+
           <CardContent className="space-y-4">
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-lg border bg-muted/40 p-3">
@@ -224,20 +241,25 @@ export default async function Page() {
                   <CalendarClock className="size-3.5 text-blue-500" />
                   Dijadwalkan
                 </div>
+
                 <p className="mt-1 text-lg font-semibold">{totalScheduled}</p>
               </div>
+
               <div className="rounded-lg border bg-muted/40 p-3">
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <CheckCircle2 className="size-3.5 text-green-500" />
                   Terkirim
                 </div>
+
                 <p className="mt-1 text-lg font-semibold">{totalSent}</p>
               </div>
+
               <div className="rounded-lg border bg-muted/40 p-3">
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <AlarmClock className="size-3.5 text-red-500" />
                   Gagal
                 </div>
+
                 <p className="mt-1 text-lg font-semibold">{totalFailed}</p>
               </div>
             </div>
@@ -264,10 +286,12 @@ export default async function Page() {
                           {SOURCE_LABELS[item.recipient_source] ??
                             item.recipient_source}
                         </p>
+
                         <p className="truncate text-xs text-muted-foreground">
                           {dateFormatter(item.scheduled_at)}
                         </p>
                       </div>
+
                       <Badge className={statusInfo.className}>
                         {statusInfo.label}
                       </Badge>
@@ -276,33 +300,6 @@ export default async function Page() {
                 })}
               </div>
             )}
-          </CardContent>
-        </Card>
-
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>Panduan Singkat</CardTitle>
-            <CardDescription>
-              Alur kerja pengiriman notifikasi honor &amp; perjadin
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {QUICK_GUIDES.map((guide) => {
-              const Icon = guide.icon;
-              return (
-                <div key={guide.title} className="flex items-start gap-3">
-                  <div className="mt-0.5 rounded-lg bg-muted p-2 text-foreground">
-                    <Icon className="size-4" />
-                  </div>
-                  <div className="space-y-0.5">
-                    <p className="text-sm font-medium">{guide.title}</p>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      {guide.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
           </CardContent>
         </Card>
       </div>
