@@ -76,7 +76,8 @@ export async function getNotifications() {
 
   const { data: scheduled_notifications, error } = await supabase
     .from("scheduled_notifications")
-    .select("*");
+    .select("*")
+    .order("scheduled_at", { ascending: false });
 
   if (error) {
     throw new Error("Terjadi kesalahan, Gagal mendapatkan data notifikasi");

@@ -6,10 +6,7 @@ import {
   CalendarClock,
   CheckCircle2,
   Coins,
-  FileSpreadsheet,
   History,
-  MessageSquareText,
-  Send,
   TrainFront,
   Utensils,
 } from "lucide-react";
@@ -22,21 +19,19 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
-import { dateFormatter } from "@/lib/utils";
+import {
+  dateFormatter,
+  isDirectNotification,
+  NOTIFICATION_SOURCE_LABELS,
+} from "@/lib/utils";
 import { PanduanModal } from "@/components/features/admin/PanduanModal";
 
 type ScheduledNotificationRow = {
   id: string;
   scheduled_at: string;
+  started_at: string | null;
   recipient_source: string;
   status: string;
-};
-
-const SOURCE_LABELS: Record<string, string> = {
-  "gaji-pokok": "Gaji Pokok & Tukin",
-  translok: "Translok",
-  "makan-kpa": "Uang Makan",
-  "honor-makan": "Uang Honor",
 };
 
 const STATUS_CONFIG: Record<
@@ -65,27 +60,6 @@ const STATUS_CONFIG: Record<
   },
 };
 
-const QUICK_GUIDES = [
-  {
-    title: "1. Import Data Pegawai",
-    description:
-      "Pilih salah satu kategori lalu unggah file Excel/CSV atau masukkan link Google Spreadsheet, format penamaan tabel harus sesuai.",
-    icon: FileSpreadsheet,
-  },
-  {
-    title: "2. Sesuaikan Template Pesan",
-    description:
-      "Atur isi pesan WhatsApp dengan variabel dinamis seperti {{nama}} sebelum pengiriman.",
-    icon: MessageSquareText,
-  },
-  {
-    title: "3. Kirim atau Jadwalkan",
-    description:
-      "Kirim notifikasi langsung secara batch atau buat jadwal pengiriman otomatis sesuai waktu WIB.",
-    icon: Send,
-  },
-];
-
 export default async function Page() {
   const supabase = await createClient();
 
@@ -102,7 +76,7 @@ export default async function Page() {
     supabase.from("honor_makan").select("id", { count: "exact", head: true }),
     supabase
       .from("scheduled_notifications")
-      .select("id, scheduled_at, recipient_source, status")
+      .select("id, scheduled_at, started_at, recipient_source, status")
       .order("scheduled_at", { ascending: false }),
   ]);
 
@@ -282,10 +256,21 @@ export default async function Page() {
                       className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-medium">
-                          {SOURCE_LABELS[item.recipient_source] ??
-                            item.recipient_source}
-                        </p>
+                        <div className="flex items-center gap-2">
+                          <p className="truncate font-medium">
+                            {NOTIFICATION_SOURCE_LABELS[
+                              item.recipient_source
+                            ] ?? item.recipient_source}
+                          </p>
+                          <Badge
+                            variant="outline"
+                            className="h-4 px-1.5 text-[10px] font-normal"
+                          >
+                            {isDirectNotification(item)
+                              ? "Kirim Langsung"
+                              : "Penjadwalan"}
+                          </Badge>
+                        </div>
 
                         <p className="truncate text-xs text-muted-foreground">
                           {dateFormatter(item.scheduled_at)}

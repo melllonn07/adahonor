@@ -86,3 +86,31 @@ export function dateFormatter(date: string) {
 
   return formattedDate;
 }
+
+export const NOTIFICATION_SOURCE_LABELS: Record<string, string> = {
+  "gaji-pokok": "Gaji Pokok & Tukin",
+  translok: "Translok",
+  "makan-kpa": "Uang Makan",
+  "honor-makan": "Uang Honor",
+};
+
+export const FONNTE_TO_NOTIFICATION_SOURCE: Record<string, string> = {
+  gaji_tukin: "gaji-pokok",
+  translok: "translok",
+  makan_kpa: "makan-kpa",
+  honor_makan: "honor-makan",
+};
+
+export function isDirectNotification(notification: {
+  scheduled_at?: string | null;
+  started_at?: string | null;
+}) {
+  if (!notification.scheduled_at || !notification.started_at) {
+    return false;
+  }
+
+  return (
+    new Date(notification.scheduled_at).getTime() ===
+    new Date(notification.started_at).getTime()
+  );
+}

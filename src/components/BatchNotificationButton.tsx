@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/dialog";
 import { useState } from "react";
 import { toast } from "sonner";
+import { queryClient } from "@/lib/query-client";
+import { getNotificationsQueryKey } from "@/hooks/notification/useNotifications";
 
 const BatchNotificationButton = ({
   templateName,
@@ -57,8 +59,11 @@ const BatchNotificationButton = ({
     } catch (error) {
       console.error(error);
 
-      alert(error instanceof Error ? error.message : "Terjadi kesalahan");
+      toast.error(error instanceof Error ? error.message : "Terjadi kesalahan");
     } finally {
+      await queryClient.invalidateQueries({
+        queryKey: getNotificationsQueryKey(),
+      });
       setLoading(false);
     }
   };
