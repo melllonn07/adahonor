@@ -21,7 +21,7 @@ const data = {
   user: {
     name: "Admin",
     email: "admin@bpsme.com",
-    avatar: "/bps.webp",
+    avatar: "/logo-adahonor2.png",
   },
   navMain: [
     {
@@ -69,8 +69,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         >
           <div className="relative aspect-square size-8 ">
             <Image
-              src={"/bps.webp"}
-              alt="logo bps"
+              src={"/logo-adahonor2.png"}
+              alt="logo adahonor"
               fill
               className="object-cover"
             />

@@ -6,7 +6,7 @@ export default function Page() {
     <div className="w-full h-full min-h-screen relative">
       <div className="absolute h-screen w-full -z-10">
         <Image
-          src="/bg-scenery.webp"
+          src="/bg-bpsme2.png"
           alt="hero image"
           fill
           priority
@@ -15,7 +15,7 @@ export default function Page() {
       </div>
       <div className="p-2 w-full h-screen flex flex-col items-center justify-center gap-6">
         <Image
-          src="/bps.webp"
+          src="/logo-adahonor2.png"
           alt="Logo ADA HONOR"
           width={80}
           height={80}
